@@ -46,9 +46,9 @@ def process_y_matrix(y_mutation,
     Write file of cancer-type filtering to disk and output a processed y vector
     """
     if include_copy:
-        y_df = y_copy + y_mutation
-    else:
         y_df = y_mutation
+    else:
+        y_df = y_copy + y_mutation
 
     y_df.loc[y_df > 1] = 1
     y_df = pd.DataFrame(y_df)
